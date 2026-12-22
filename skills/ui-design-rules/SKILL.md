@@ -1,6 +1,6 @@
 ---
 name: ui-design-rules
-description: Detailed UI/CSS, colour, motion and usability rules (from saved design reels) to apply when building, restyling or reviewing web or app interfaces - components, pages, themes, palettes, animations, dark mode, forms, OTP/login screens, headers, landing pages. Use for front-end/UI design work only; skip for backend, data or non-UI tasks.
+description: Detailed UI/CSS, colour, motion and usability rules (from saved design reels) to apply when building, restyling or reviewing web or app interfaces - components, pages, themes, palettes, animations, dark mode, forms, data tables/admin lists, OTP/login screens, headers, landing pages, removing AI-looking "tells". Use for front-end/UI design work only; skip for backend, data or non-UI tasks.
 ---
 
 # UI design rules
@@ -226,9 +226,50 @@ Pick the ones that fit the product; do not add all of them by default. Check bro
 
 ---
 
+## 10. Remove "AI-default" tells, then add one editorial idea
+
+AI site builders reach for the same defaults. One on its own is fine; several together make a page read as template output. When building or reviewing a marketing page, look for these and keep only the ones that have a real reason to be there:
+- **Copy:** filler words like "quiet" or "real" repeated; strings of two-word fragments ("Pure sound. Every moment."); invented numbers (ratings, "12M+ users", "99.9% purity"). Never ship stats, ratings or testimonials you cannot back up: in the US, advertising claims need evidence (FTC Act section 5), and the FTC's 2024 rule (16 CFR Part 465) specifically bans fake reviews and testimonials; other countries have similar consumer-protection rules.
+- **Labels:** a tiny uppercase "eyebrow" over every heading; a pill badge above the headline ("v2.4 · New →"); numbered sections (01, 02, 03) when the order means nothing; pulsing green "live" dots; middle dots between words; an arrow on every button; sparkle icons, even on features that have nothing to do with AI.
+- **Type:** one italic serif word dropped into a sans-serif headline; the same fashionable display serif (e.g. Instrument Serif) on every page.
+- **Surfaces:** cream or off-white background by default; blurred colour glows behind the hero; everything inside bordered cards; three icon cards in a row; quotes and callouts with a thick coloured left border.
+- **Motion and texture:** every section sliding up and fading in on scroll (one-off reveals per 8.3 are fine); dithered images used as decoration.
+
+These are tells only when used by default. A deliberate cream palette (section 2), one soft background gradient (section 3) or one accent word (section 8.2) is fine when it is a single, intentional choice.
+
+Removing the tells only gets a page to "clean". For a distinctive product hero, one option (an editorial look; use it only when there is a good product photo with a clean cut-out):
+1. One bold typeface at a very large size, with the product name spanning nearly the full width (see 8.2 for clipping overflow).
+2. The cut-out product photo centred and overlapping the headline, so it sits in front of the type.
+3. Light from one direction, with a soft grounded shadow under the product (in the photo itself, or a faint radial gradient beneath it).
+4. A few real specs set small in the corners; leave the area mostly empty.
+5. One compact action bar (price and one button), optionally frosted glass with `backdrop-filter`, keeping text contrast at WCAG AA.
+6. At most one gentle motion (a slow float or a single light sweep), turned off under `prefers-reduced-motion`.
+
+```css
+.hero        { display: grid; place-items: center; }
+.hero > *    { grid-area: 1 / 1; }          /* title and cut-out share one cell, so they overlap */
+.hero-title  { z-index: 1; font-size: clamp(3rem, 18vw, 12rem); line-height: .85; }
+.hero-cutout { z-index: 2; }                /* sits in front of the title */
+```
+- `z-index` only takes effect on positioned elements or flex/grid items (as here); outside a grid, give both elements `position: relative`.
+- Check the title still fits at 360-390px width (lower the `clamp()` minimum for long names), and keep it as real text so screen readers and search engines can read it.
+
+---
+
+## 11. Data tables (admin lists, dashboards)
+- **One cell per thing people look for:** merge columns that describe the same item (name + email + small avatar or initials as one "Client" cell; "Programme / Week 3 of 6" stacked). The first column is a human-readable identifier; when the table is bigger than the screen, freeze the header row and that first column (NN/g).
+- **Show exceptions, not repetition:** drop columns that are the same on almost every row (all "Active"); mark only the unusual rows ("Paused until 23 Nov") and keep the value available as a filter.
+- **Status as a next step:** where a status needs action, label the action, not only the problem ("Missed Push" -> "Add Push again", "New clip" -> "Reply to clip"); keep icon + text (NN/g error-message guidelines: offer a remedy, never colour alone).
+- **Row actions:** keep the one or two frequent actions visible as labelled buttons (NN/g: more inline actions get crowded); put rarer ones in a "⋯" menu, accepting that menu items are harder to discover (NN/g), so never hide a frequent action there or show actions only on hover. Common convention: destructive item last, after a divider, styled as destructive. Give the menu button an accessible name (e.g. "Actions for <client name>").
+- **Find:** a search box plus a quick filter for the main task ("All 8 | Needs you 5"); make active filters obvious (NN/g).
+- **Mobile:** if people act on one record at a time, turn rows into compact cards with the most important fields first; if they compare rows, keep a table with only as many columns as stay legible without zooming (often 2 for wordy data, more for numbers), sticky column headers, a fixed first column if it scrolls sideways, and let users choose which columns show (NN/g mobile tables).
+- **Numbers:** right-align numeric columns and use tabular numbers (section 9).
+
+---
+
 ## How to use this skill
 - When building or restyling UI, apply the relevant rules without listing them; mention a rule only when it explains a non-obvious choice.
-- When reviewing UI, check it against sections 1-9 and report concrete fixes (selector + change).
+- When reviewing UI, check it against sections 1-11 and report concrete fixes (selector + change).
 - Respect accessibility: honour `prefers-reduced-motion` (turn off non-essential motion), keep WCAG AA contrast, keep focus states visible.
 
-Sources: summarised from four saved Instagram reels by charles.unemployed (design rules, complementary accent, OTP-screen "unslop" demo, animation and UX laws; the laws list credits userinterface.wiki and Disney's animation principles), plus reels by Charles Liu (interaction animation details) and Maxwell Gomes (visual hierarchy), and bendoescareer (staggering, origin awareness, interruptible motion, Von Restorff, peak-end; checked against Laws of UX and NN/g), plus levilayernn (hide-on-scroll header case study), Anthony Alexander (one-accent landing pages) and theglidestudio (motion timing), and Aidan Murphy (20 polish details, section 9; checked against MDN, Chrome/web.dev, Stripe and Android docs). Wording is original.
+Sources: summarised from four saved Instagram reels by charles.unemployed (design rules, complementary accent, OTP-screen "unslop" demo, animation and UX laws; the laws list credits userinterface.wiki and Disney's animation principles), plus reels by Charles Liu (interaction animation details) and Maxwell Gomes (visual hierarchy), and bendoescareer (staggering, origin awareness, interruptible motion, Von Restorff, peak-end; checked against Laws of UX and NN/g), plus levilayernn (hide-on-scroll header case study), Anthony Alexander (one-accent landing pages) and theglidestudio (motion timing), and Aidan Murphy (20 polish details, section 9; checked against MDN, Chrome/web.dev, Stripe and Android docs), and Muhammad Ali (AI tells and editorial hero, section 10; on-screen CSS corrected, "93%" figure dropped as unsourced), and Ahmed Gadir (data tables, section 11; checked against NN/g; mobile card layout and column merging are from the reel). Wording is original.

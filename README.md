@@ -9,8 +9,9 @@ How it works: I save a reel about design, security, marketing or AI. Every day C
 | Folder | What it is |
 |---|---|
 | [`skills/ui-design-rules`](skills/ui-design-rules) | UI, CSS, colour, motion and UX rules that make a site look designed instead of AI-default |
-| [`skills/web-launch-checklist`](skills/web-launch-checklist) | Pre-launch check for apps built fast with AI: surprise bills, database rules, leaked keys, ~30 common attacks, break-it tests |
+| [`skills/web-launch-checklist`](skills/web-launch-checklist) | Pre-launch check for apps built fast with AI: surprise bills, database rules, leaked keys, ~30 common attacks, break-it tests, many users at once |
 | [`skills/human-writing`](skills/human-writing) | Make website and marketing copy sound like a person, not a chatbot |
+| [`skills/session-handoff`](skills/session-handoff) | Write a short handoff file before resetting a long session, so the fresh one doesn't repeat dead ends |
 | [`reel-watcher`](reel-watcher) | `transcribe.py` (reel to transcript + stills), the daily instructions, and [`SETUP.md`](reel-watcher/SETUP.md) so your own agent can set it up for your saved folder |
 
 Each skill folder has a `README.md` saying what I think the skill is and how far to trust it. `SKILL.md` is the file Claude reads.

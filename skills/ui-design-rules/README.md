@@ -10,6 +10,8 @@ What's inside, in plain words:
 - **UX laws (5):** Fitts, Hick, Jakob, Doherty and others, each turned into a concrete rule.
 - **Hierarchy (7):** one big thing, a few medium, the rest quiet.
 - **Page patterns (8):** a header that hides when you scroll down, and a bold one-accent landing page.
+- **AI-default tells (10):** the labels, fonts, surfaces and filler copy that make a page read as template output, plus one editorial hero recipe.
+- **Data tables (11):** merged columns, exceptions only, row actions, search and filters, cards on mobile.
 - **Polish details (9):** skeleton screens, undo instead of "Are you sure?", tabular numbers, idempotency keys and more.
 
 My take: this is the most useful of the three day to day. Treat the case-study numbers (e.g. the Joseph Joseph header test) as one company's result, not a law. They're labelled that way in the file.
